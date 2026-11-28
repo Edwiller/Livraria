@@ -2,6 +2,47 @@
 
 Aplicação acadêmica em PHP para gerenciamento de usuários, categorias e livros. O projeto usa arquitetura em camadas, PDO e MariaDB/MySQL.
 
+## Execução com Docker (recomendado)
+
+Instale o Docker Desktop e, na raiz do projeto, execute:
+
+```bash
+docker compose up -d --build
+```
+
+O ambiente disponibiliza:
+
+- aplicação: `http://localhost:8000`;
+- Adminer: `http://localhost:8080`;
+- MariaDB no host: `localhost:3307`.
+
+O banco é criado e recebe a estrutura de `livraria.sql` automaticamente na primeira inicialização. Para criar o administrador usado nos testes:
+
+```bash
+docker compose exec app php testes/criarAdmin.php
+```
+
+Para acompanhar os registros dos serviços:
+
+```bash
+docker compose logs -f
+```
+
+Para encerrar sem apagar o banco:
+
+```bash
+docker compose down
+```
+
+Para recriar o banco desde o início, removendo todos os dados locais:
+
+```bash
+docker compose down -v
+docker compose up -d --build
+```
+
+No Adminer, use servidor `db`, usuário `livraria`, senha `livraria` e banco `livraria`.
+
 ## Estrutura
 
 - `telas`: páginas e formulários;
@@ -21,7 +62,7 @@ Aplicação acadêmica em PHP para gerenciamento de usuários, categorias e livr
 
 Cada livro pertence a uma categoria e registra o usuário administrador que realizou o cadastro.
 
-## Instalação
+## Instalação manual
 
 1. Use PHP 8.2 ou superior, MySQL/MariaDB e a extensão PDO MySQL.
 2. Importe `livraria.sql` em um banco chamado `livraria`.
@@ -44,7 +85,7 @@ Credenciais: `adm@email.com` / `123456`.
 
 ## Testes de interface
 
-Os testes em `testes/` usam Selenium Server, Firefox e `php-webdriver`. Os endereços dos testes pressupõem o projeto disponível em `http://localhost/livraria`.
+Os testes em `testes/` usam Selenium Server, Firefox e `php-webdriver`. Por padrão, eles acessam `http://localhost:8000`. A variável `APP_URL` permite utilizar outro endereço.
 
 ## Segurança aplicada
 

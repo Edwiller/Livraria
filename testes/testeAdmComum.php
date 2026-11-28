@@ -6,6 +6,7 @@ use Facebook\WebDriver\Remote\DesiredCapabilities;
 use Facebook\WebDriver\WebDriverBy;
 
 $serverUrl = 'http://localhost:4444';
+$appUrl = rtrim(getenv('APP_URL') ?: 'http://localhost:8000', '/');
 $caminhoFirefox = 'C:\\Program Files\\Mozilla Firefox\\firefox.exe';
 
 $capabilities = DesiredCapabilities::firefox();
@@ -14,19 +15,19 @@ $capabilities->setCapability('moz:firefoxOptions', ['binary' => $caminhoFirefox]
 $driver = RemoteWebDriver::create($serverUrl, $capabilities);
 
 try {
-    $driver->get('http://localhost/livraria/telas/autentificar.html');
+    $driver->get($appUrl . '/telas/autentificar.html');
     $driver->findElement(WebDriverBy::name('email'))->sendKeys('comum@email.com');
     $driver->findElement(WebDriverBy::name('senha'))->sendKeys('123456');
     $driver->findElement(WebDriverBy::cssSelector('button[type="submit"]'))->click();
 
     sleep(1);
-    $driver->get('http://localhost/livraria/telas/editarLivro.php?id=1');
+    $driver->get($appUrl . '/telas/editarLivro.php?id=1');
     sleep(1);
     $urlEdicao = $driver->getCurrentURL();
 
     $bloqueouEdicao = (strpos($urlEdicao, 'home.php') !== false && strpos($urlEdicao, 'editarLivro.php') === false);
     // A exclusão agora aceita somente POST; acesso direto por GET não remove dados.
-    $driver->get('http://localhost/livraria/controladores/rota.php?acao=excluirLivro&id=1');
+    $driver->get($appUrl . '/controladores/rota.php?acao=excluirLivro&id=1');
     sleep(1);
     $bloqueouExclusao = (strpos($driver->getPageSource(), 'Acesso negado') !== false);
     if ($bloqueouEdicao && $bloqueouExclusao) {

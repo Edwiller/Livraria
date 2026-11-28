@@ -6,6 +6,7 @@ use Facebook\WebDriver\Remote\DesiredCapabilities;
 use Facebook\WebDriver\WebDriverBy;
 
 $serverUrl = 'http://localhost:4444';
+$appUrl = rtrim(getenv('APP_URL') ?: 'http://localhost:8000', '/');
 
 $caminhoFirefox = 'C:\\Program Files\\Mozilla Firefox\\firefox.exe';
 $capabilities = DesiredCapabilities::firefox();
@@ -15,7 +16,7 @@ $capabilities->setCapability('moz:firefoxOptions', [
 $driver = RemoteWebDriver::create($serverUrl, $capabilities);
 
 try {
-    $driver->get('http://localhost/livraria/telas/autentificar.html');
+    $driver->get($appUrl . '/telas/autentificar.html');
     $driver->findElement(WebDriverBy::name('email'))->sendKeys('adm@email.com');
     $driver->findElement(WebDriverBy::name('senha'))->sendKeys('123456');
     $driver->findElement(WebDriverBy::cssSelector('button[type="submit"]'))->click();
