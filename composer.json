@@ -1,0 +1,13 @@
+{
+    "name": "edwiller/livraria",
+    "description": "Sistema acadêmico de gerenciamento de livraria em PHP",
+    "type": "project",
+    "require": {
+        "php": ">=8.2",
+        "ext-pdo": "*",
+        "ext-mbstring": "*"
+    },
+    "require-dev": {
+        "php-webdriver/webdriver": "^1.15"
+    }
+}

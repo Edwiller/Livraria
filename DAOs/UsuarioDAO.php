@@ -1,0 +1,52 @@
+<?php
+require_once __DIR__ . '/../modelos/Usuario.php';
+
+class UsuarioDAO {
+    public function salvar($usuario, $conn) {
+        $sql = "INSERT INTO usuarios (email, senha, status) VALUES (:email, :senha, :status)";
+        $stmt = $conn->prepare($sql);
+        $stmt->bindValue(':email', $usuario->getEmail());
+        $stmt->bindValue(':senha', $usuario->getSenha());
+        $stmt->bindValue(':status', $usuario->getStatus());
+        $stmt->execute();
+    }
+
+    public function listar($conn) {
+        $sql = "SELECT id, email, status FROM usuarios";
+        $stmt = $conn->prepare($sql);
+        $stmt->execute();
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+    }
+
+
+    public function excluir($id, $conn) {
+        $sql = "DELETE FROM usuarios WHERE id = :id";
+        $stmt = $conn->prepare($sql);
+        $stmt->bindValue(':id', $id);
+        $stmt->execute();
+
+        if ($stmt->rowCount() === 0) {
+            throw new RuntimeException("Nenhum usuário foi excluído: id $id não existe.");
+        }
+    }
+    public function buscarPorEmail($email, $conn) {
+        $sql = "SELECT * FROM usuarios WHERE email = :email";
+        $stmt = $conn->prepare($sql);
+        $stmt->bindValue(':email', $email);
+        $stmt->execute();
+
+        $dados = $stmt->fetch(PDO::FETCH_ASSOC);
+
+        if ($dados) {
+            $usuario = new Usuario();
+            $usuario->setId($dados['id']);
+            $usuario->setEmail($dados['email']);
+            $usuario->setSenha($dados['senha']);
+            $usuario->setStatus($dados['status']);
+            return $usuario;
+        }
+
+        return null;
+    }
+}
+?>
