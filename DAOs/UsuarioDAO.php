@@ -50,5 +50,25 @@ class UsuarioDAO {
 
         return null;
     }
+
+    public function buscarPorNome($nome, $conn) {
+        $sql = "SELECT * FROM usuarios WHERE nome = :nome";
+        $stmt = $conn->prepare($sql);
+        $stmt->bindValue(':nome', $nome);
+        $stmt->execute();
+
+        $dados = $stmt->fetch(PDO::FETCH_ASSOC);
+        if (!$dados) {
+            return null;
+        }
+
+        $usuario = new Usuario();
+        $usuario->setId($dados['id']);
+        $usuario->setNome($dados['nome']);
+        $usuario->setEmail($dados['email']);
+        $usuario->setSenha($dados['senha']);
+        $usuario->setStatus($dados['status']);
+        return $usuario;
+    }
 }
 ?>

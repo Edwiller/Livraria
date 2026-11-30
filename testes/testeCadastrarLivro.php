@@ -16,7 +16,7 @@ $driver = RemoteWebDriver::create($serverUrl, $capabilities);
 
 try {
     $driver->get($appUrl . '/telas/autentificar.html');
-    $driver->findElement(WebDriverBy::name('email'))->sendKeys('adm@email.com');
+    $driver->findElement(WebDriverBy::name('nome'))->sendKeys('Administrador Aurora');
     $driver->findElement(WebDriverBy::name('senha'))->sendKeys('123456');
     $driver->findElement(WebDriverBy::cssSelector('button[type="submit"]'))->click();
 

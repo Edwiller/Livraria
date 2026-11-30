@@ -27,11 +27,11 @@ class UsuarioControlador {
     }
 
     public function login() {
-        $email = $this->campoPost('email');
+        $nome = $this->campoPost('nome');
         $senha = $this->campoPost('senha');
 
         $servico = new UsuarioServico();
-        $usuario = $servico->autenticar($email, $senha);
+        $usuario = $servico->autenticar($nome, $senha);
 
         if ($usuario) {
             session_regenerate_id(true);

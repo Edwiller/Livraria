@@ -31,11 +31,11 @@
             <div class="auth-panel" data-auth-panel="login">
                 <p class="eyebrow">Bem-vindo de volta</p>
                 <h2>Acesse sua conta</h2>
-                <p class="muted">Use o e-mail e a senha cadastrados.</p>
+                <p class="muted">Use seu nome de acesso e a senha cadastrada.</p>
                 <form action="../controladores/rota.php?acao=login" method="POST">
                     <div class="form-group">
-                        <label for="login-email">E-mail</label>
-                        <input type="email" id="login-email" name="email" placeholder="voce@exemplo.com" autocomplete="email" required>
+                        <label for="login-nome">Nome</label>
+                        <input type="text" id="login-nome" name="nome" placeholder="Seu nome de acesso" autocomplete="username" required>
                     </div>
                     <div class="form-group">
                         <label for="login-senha">Senha</label>
@@ -51,8 +51,8 @@
                 <p class="muted">Seus dados serão protegidos e a senha será armazenada com segurança.</p>
                 <form action="../controladores/rota.php?acao=salvarUsuario" method="POST">
                     <div class="form-group">
-                        <label for="cadastro-nome">Nome completo</label>
-                        <input type="text" id="cadastro-nome" name="nome" placeholder="Como podemos chamar você?" minlength="2" maxlength="120" autocomplete="name" required>
+                        <label for="cadastro-nome">Nome de acesso</label>
+                        <input type="text" id="cadastro-nome" name="nome" placeholder="Escolha um nome único" minlength="2" maxlength="120" autocomplete="username" required>
                     </div>
                     <div class="form-group">
                         <label for="cadastro-email">E-mail</label>
@@ -90,13 +90,19 @@
         const params = new URLSearchParams(location.search);
         if (location.hash === '#cadastro') activateAuth('cadastro');
         if (params.get('erro') === 'login') {
-            message.textContent = 'E-mail ou senha inválidos. Verifique os dados e tente novamente.';
+            message.textContent = 'Nome ou senha inválidos. Verifique os dados e tente novamente.';
             message.className = 'form-message is-error';
             message.hidden = false;
         }
         if (params.get('cadastro') === 'sucesso') {
             message.textContent = 'Conta criada com sucesso! Agora você já pode entrar.';
             message.className = 'form-message is-success';
+            message.hidden = false;
+        }
+        if (params.get('erro') === 'cadastro') {
+            activateAuth('cadastro');
+            message.textContent = 'Não foi possível criar a conta. O nome ou e-mail pode já estar em uso.';
+            message.className = 'form-message is-error';
             message.hidden = false;
         }
     </script>

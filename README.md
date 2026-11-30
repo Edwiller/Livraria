@@ -66,7 +66,7 @@ Cada livro pertence a uma categoria e registra o usuário administrador que real
 
 1. Use PHP 8.2 ou superior, MySQL/MariaDB e a extensão PDO MySQL.
 2. Importe `livraria.sql` em um banco chamado `livraria`.
-3. Para um banco criado por versões anteriores, execute em ordem as migrações ainda não aplicadas em `migracoes/` (`001_adicionar_categorias.sql` e `002_adicionar_nome_usuario.sql`) em vez de importar o banco novamente.
+3. Para um banco criado por versões anteriores, execute em ordem as migrações ainda não aplicadas em `migracoes/` (`001`, `002` e `003`) em vez de importar o banco novamente.
 4. Configure `DB_HOST`, `DB_NAME`, `DB_USER` e `DB_PASSWORD` quando os valores padrão não servirem.
 5. Execute `composer install` para instalar as dependências de desenvolvimento.
 6. Sirva a pasta pelo Apache ou execute `php -S localhost:8000` na raiz.
@@ -81,7 +81,7 @@ O cadastro público sempre cria usuários comuns. Para criar a conta administrat
 php testes/criarAdmin.php
 ```
 
-Credenciais: `adm@email.com` / `123456`.
+Credenciais: `Administrador Aurora` / `123456`.
 
 ## Testes de interface
 

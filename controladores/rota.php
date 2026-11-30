@@ -64,6 +64,10 @@ try {
     }
 } catch (InvalidArgumentException $e) {
     error_log($e);
+    if (($acao ?? '') === 'salvarUsuario') {
+        header('Location: ../telas/autentificar.html?erro=cadastro#cadastro');
+        exit;
+    }
     http_response_code(400);
     echo "Requisição inválida: " . htmlspecialchars($e->getMessage());
 } catch (Throwable $e) {

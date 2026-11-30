@@ -87,6 +87,7 @@ ALTER TABLE `livros`
 --
 ALTER TABLE `usuarios`
   ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `nome` (`nome`),
   ADD UNIQUE KEY `email` (`email`);
 
 --

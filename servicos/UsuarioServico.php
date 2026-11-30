@@ -25,17 +25,25 @@ class UsuarioServico
         $usuario->setSenha(password_hash($usuarioDTO->senha, PASSWORD_DEFAULT));
         $usuario->setStatus('comum');
 
-        (new UsuarioDAO())->salvar($usuario, Conexao::criar());
+        $conn = Conexao::criar();
+        $dao = new UsuarioDAO();
+        if ($dao->buscarPorNome($nome, $conn)) {
+            throw new InvalidArgumentException('Este nome já está em uso. Escolha outro nome.');
+        }
+        if ($dao->buscarPorEmail($usuario->getEmail(), $conn)) {
+            throw new InvalidArgumentException('Este e-mail já está cadastrado.');
+        }
+        $dao->salvar($usuario, $conn);
     }
 
-    public function autenticar($email, $senha)
+    public function autenticar($nome, $senha)
     {
-        $email = mb_strtolower(trim((string) $email));
-        if (!filter_var($email, FILTER_VALIDATE_EMAIL) || (string) $senha === '') {
+        $nome = trim((string) $nome);
+        if ($nome === '' || (string) $senha === '') {
             return null;
         }
 
-        $usuario = (new UsuarioDAO())->buscarPorEmail($email, Conexao::criar());
+        $usuario = (new UsuarioDAO())->buscarPorNome($nome, Conexao::criar());
         if ($usuario && password_verify($senha, $usuario->getSenha())) {
             return $usuario;
         }
