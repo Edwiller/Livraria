@@ -1,14 +1,46 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <meta name="description" content="Livraria Aurora — histórias que iluminam novos caminhos.">
+    <title>Livraria Aurora</title>
+    <link rel="stylesheet" href="assets/styles.css">
 </head>
 <body>
-    <h1>Bem-vindo ao Sistema de Livraria</h1>
-        <p>Faça login com sua conta ou registre-se:</p>
-        <a href="telas/autentificar.html">Entrar (Login)</br>
-        <a href="telas/salvarUsuario.html">Criar Conta</br>
+    <header class="site-header">
+        <a class="brand" href="index.html" aria-label="Livraria Aurora — início">
+            <img src="assets/logo-aurora.png" alt="Logo Livraria Aurora">
+            <span class="brand-copy">
+                <strong>Livraria Aurora</strong>
+                <span>Histórias que iluminam</span>
+            </span>
+        </a>
+        <nav class="header-actions" aria-label="Acesso">
+            <a class="button button-secondary" href="telas/autentificar.html">Entrar</a>
+            <a class="button" href="telas/salvarUsuario.html">Criar conta</a>
+        </nav>
+    </header>
+
+    <main class="landing-main">
+        <section class="hero-copy">
+            <p class="eyebrow">Sua próxima história começa aqui</p>
+            <h1>Livros que acendem <span class="gradient-text">novos horizontes.</span></h1>
+            <p>Descubra, organize e acompanhe um acervo feito para quem acredita que cada página pode transformar o caminho.</p>
+            <div class="hero-actions">
+                <a class="button" href="telas/autentificar.html">Explorar o acervo</a>
+                <a class="button button-secondary" href="telas/salvarUsuario.html">Quero me cadastrar</a>
+            </div>
+            <div class="feature-strip" aria-label="Destaques">
+                <div class="feature"><strong>Curadoria</strong><span>Categorias para cada jornada.</span></div>
+                <div class="feature"><strong>Acervo vivo</strong><span>Estoque sempre atualizado.</span></div>
+                <div class="feature"><strong>Acesso simples</strong><span>Leitura começa sem complicação.</span></div>
+            </div>
+        </section>
+
+        <aside class="hero-visual" aria-label="Identidade visual da Livraria Aurora">
+            <img class="hero-logo" src="assets/logo-aurora.png" alt="Livro aberto formando uma aurora boreal">
+        </aside>
+    </main>
 </body>
 </html>

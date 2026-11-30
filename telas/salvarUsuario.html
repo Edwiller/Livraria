@@ -1,24 +1,37 @@
 <!DOCTYPE html>
-<html lang="pt">
-
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Criar Conta</title>
+    <title>Criar conta | Livraria Aurora</title>
+    <link rel="stylesheet" href="../assets/styles.css">
 </head>
 <body>
+    <main class="auth-layout">
+        <section class="auth-intro">
+            <a href="../index.html"><img src="../assets/logo-aurora.png" alt="Livraria Aurora"></a>
+            <p class="eyebrow">Uma nova história</p>
+            <h1>Faça parte da <span class="gradient-text">Livraria Aurora.</span></h1>
+            <p class="muted">Crie sua conta para conhecer o catálogo e encontrar a leitura que vai iluminar seu próximo capítulo.</p>
+        </section>
 
-    <h2>Criar Conta</h2>
-    <form action="../controladores/rota.php?acao=salvarUsuario" method="POST">
-
-        <label for="email">Email:</label>
-        <input type="email" id="email" name="email" required><br>
-
-        <label for="senha">Senha:</label>
-        <input type="password" id="senha" name="senha" required><br>
-
-        <button type="submit">Gravar Registo</button>
-
-    </form> <a href="autentificar.html">Já tem conta? Entrar</a>
+        <section class="card auth-card">
+            <p class="eyebrow">Cadastro gratuito</p>
+            <h2>Criar conta</h2>
+            <p class="muted">Preencha os dados abaixo. Seu perfil será criado como leitor.</p>
+            <form action="../controladores/rota.php?acao=salvarUsuario" method="POST">
+                <div class="form-group">
+                    <label for="email">E-mail</label>
+                    <input type="email" id="email" name="email" placeholder="voce@exemplo.com" autocomplete="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="senha">Senha</label>
+                    <input type="password" id="senha" name="senha" placeholder="Crie uma senha segura" minlength="6" autocomplete="new-password" required>
+                </div>
+                <button type="submit">Criar minha conta</button>
+            </form>
+            <p class="form-footer">Já possui uma conta? <a href="autentificar.html">Entrar agora</a></p>
+        </section>
+    </main>
 </body>
 </html>

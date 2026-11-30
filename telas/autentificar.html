@@ -1,26 +1,37 @@
 <!DOCTYPE html>
-<html lang="pt">
-
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Entrar</title>
+    <title>Entrar | Livraria Aurora</title>
+    <link rel="stylesheet" href="../assets/styles.css">
 </head>
-
 <body>
+    <main class="auth-layout">
+        <section class="auth-intro">
+            <a href="../index.html"><img src="../assets/logo-aurora.png" alt="Livraria Aurora"></a>
+            <p class="eyebrow">Bem-vindo de volta</p>
+            <h1>Continue sua jornada pela <span class="gradient-text">Aurora.</span></h1>
+            <p class="muted">Acesse sua conta para consultar o acervo e acompanhar os livros disponíveis.</p>
+        </section>
 
-    <h2>Entrar</h2>
-    <form action="../controladores/rota.php?acao=login" method="POST">
-
-        <label for="email">Email:</label>
-        <input type="email" id="email" name="email" required><br>
-        <label for="senha">Senha:</label>
-        <input type="password" id="senha" name="senha" required><br>
-        <button type="submit">Autenticar</button>
-
-    </form>
-    <a href="salvarUsuario.html">Não tem conta? Registe-se</a>
-
+        <section class="card auth-card">
+            <p class="eyebrow">Acesso à conta</p>
+            <h2>Entrar</h2>
+            <p class="muted">Informe suas credenciais para continuar.</p>
+            <form action="../controladores/rota.php?acao=login" method="POST">
+                <div class="form-group">
+                    <label for="email">E-mail</label>
+                    <input type="email" id="email" name="email" placeholder="voce@exemplo.com" autocomplete="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="senha">Senha</label>
+                    <input type="password" id="senha" name="senha" placeholder="Sua senha" autocomplete="current-password" required>
+                </div>
+                <button type="submit">Entrar na Livraria</button>
+            </form>
+            <p class="form-footer">Ainda não tem conta? <a href="salvarUsuario.html">Cadastre-se</a></p>
+        </section>
+    </main>
 </body>
-
 </html>
