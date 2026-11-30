@@ -8,14 +8,15 @@ RUN apt-get update \
         unzip \
         libcurl4-openssl-dev \
         libonig-dev \
-    && docker-php-ext-install curl mbstring pdo_mysql \
+        libzip-dev \
+    && docker-php-ext-install curl mbstring pdo_mysql zip \
     && rm -rf /var/lib/apt/lists/*
 
 COPY --from=composer /usr/bin/composer /usr/bin/composer
 
 WORKDIR /app
 
-COPY composer.json ./
+COPY composer.json composer.lock ./
 RUN composer install --no-interaction --prefer-dist
 
 COPY . .

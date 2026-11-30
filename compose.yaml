@@ -20,8 +20,6 @@ services:
 
   db:
     image: mariadb:11.4
-    ports:
-      - "3307:3306"
     environment:
       MARIADB_DATABASE: livraria
       MARIADB_USER: livraria

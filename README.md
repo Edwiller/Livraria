@@ -14,7 +14,7 @@ O ambiente disponibiliza:
 
 - aplicação: `http://localhost:8000`;
 - Adminer: `http://localhost:8080`;
-- MariaDB no host: `localhost:3307`.
+- MariaDB disponível internamente para a aplicação e o Adminer.
 
 O banco é criado e recebe a estrutura de `livraria.sql` automaticamente na primeira inicialização. Para criar o administrador usado nos testes:
 
