@@ -1,6 +1,6 @@
 # Livraria
 
-Aplicação acadêmica em PHP para gerenciamento de usuários, categorias e livros. O projeto usa arquitetura em camadas, PDO e MariaDB/MySQL.
+Aplicação acadêmica em PHP para gerenciamento e venda de livros. O projeto usa arquitetura em camadas, PDO e MariaDB/MySQL.
 
 ## Execução com Docker (recomendado)
 
@@ -59,14 +59,18 @@ No Adminer, use servidor `db`, usuário `livraria`, senha `livraria` e banco `li
 - `usuarios`: autenticação e perfil (`comum` ou `adm`);
 - `categorias`: classificação dos livros;
 - `livros`: catálogo, preço e estoque.
+- `pedidos`: compras realizadas pelos leitores;
+- `itens_pedido`: livros, quantidades e valores preservados em cada pedido.
 
-Cada livro pertence a uma categoria e registra o usuário administrador que realizou o cadastro.
+Cada livro pertence a uma categoria e registra o usuário administrador que realizou o cadastro. Leitores podem pesquisar o catálogo, montar um carrinho, concluir compras e consultar seu histórico de pedidos. A confirmação da compra registra o pedido e reduz o estoque em uma única transação.
+
+Administradores também podem acessar **Usuários e cargos** no painel para criar novas contas administrativas, promover leitores ou remover privilégios de outros administradores.
 
 ## Instalação manual
 
 1. Use PHP 8.2 ou superior, MySQL/MariaDB e a extensão PDO MySQL.
 2. Importe `livraria.sql` em um banco chamado `livraria`.
-3. Para um banco criado por versões anteriores, execute em ordem as migrações ainda não aplicadas em `migracoes/` (`001`, `002` e `003`) em vez de importar o banco novamente.
+3. Para um banco criado por versões anteriores, execute em ordem as migrações ainda não aplicadas em `migracoes/` (`001`, `002`, `003` e `004`) em vez de importar o banco novamente. A aplicação também cria as tabelas de pedidos automaticamente no primeiro acesso ao fluxo de compras.
 4. Configure `DB_HOST`, `DB_NAME`, `DB_USER` e `DB_PASSWORD` quando os valores padrão não servirem.
 5. Execute `composer install` para instalar as dependências de desenvolvimento.
 6. Sirva a pasta pelo Apache ou execute `php -S localhost:8000` na raiz.

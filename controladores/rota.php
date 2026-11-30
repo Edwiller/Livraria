@@ -4,6 +4,7 @@ session_start();
 require_once __DIR__ . '/livroControlador.php';
 require_once __DIR__ . '/UsuarioControlador.php';
 require_once __DIR__ . '/CategoriaControlador.php';
+require_once __DIR__ . '/PedidoControlador.php';
 
 
 try {
@@ -38,6 +39,14 @@ try {
             $ctrl->excluir();
             break;
 
+        case 'salvarUsuarioAdmin':
+            (new UsuarioControlador())->salvarPorAdmin();
+            break;
+
+        case 'alterarCargoUsuario':
+            (new UsuarioControlador())->alterarCargo();
+            break;
+
         case 'salvarCategoria':
             (new CategoriaControlador())->salvar();
             break;
@@ -48,6 +57,18 @@ try {
 
         case 'excluirCategoria':
             (new CategoriaControlador())->excluir();
+            break;
+
+        case 'adicionarCarrinho':
+            (new PedidoControlador())->adicionarAoCarrinho();
+            break;
+
+        case 'removerCarrinho':
+            (new PedidoControlador())->removerDoCarrinho();
+            break;
+
+        case 'finalizarCompra':
+            (new PedidoControlador())->finalizar();
             break;
 
         case 'logout':
@@ -68,10 +89,26 @@ try {
         header('Location: ../telas/autentificar.html?erro=cadastro#cadastro');
         exit;
     }
+    if (in_array(($acao ?? ''), ['salvarUsuarioAdmin', 'alterarCargoUsuario'], true)) {
+        header('Location: ../telas/usuarios.php?erro=usuario');
+        exit;
+    }
+    if (($acao ?? '') === 'finalizarCompra') {
+        header('Location: ../telas/home.php?erro=compra#carrinho');
+        exit;
+    }
     http_response_code(400);
     echo "Requisição inválida: " . htmlspecialchars($e->getMessage());
 } catch (Throwable $e) {
     error_log($e);
+    if (($acao ?? '') === 'finalizarCompra') {
+        header('Location: ../telas/home.php?erro=compra#carrinho');
+        exit;
+    }
+    if (in_array(($acao ?? ''), ['salvarUsuarioAdmin', 'alterarCargoUsuario'], true)) {
+        header('Location: ../telas/usuarios.php?erro=usuario');
+        exit;
+    }
     if (http_response_code() < 400) {
         http_response_code(500);
     }

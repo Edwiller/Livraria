@@ -52,6 +52,28 @@ CREATE TABLE `livros` (
   `id_categoria` int(11) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+--
+-- Estrutura para tabela `pedidos`
+--
+
+CREATE TABLE `pedidos` (
+  `id` int(11) NOT NULL,
+  `id_usuario` int(11) NOT NULL,
+  `valor_total` decimal(10,2) NOT NULL,
+  `status` varchar(30) NOT NULL DEFAULT 'concluido',
+  `criado_em` timestamp NOT NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE `itens_pedido` (
+  `id` int(11) NOT NULL,
+  `id_pedido` int(11) NOT NULL,
+  `id_livro` int(11) DEFAULT NULL,
+  `titulo_livro` varchar(255) NOT NULL,
+  `preco_unitario` decimal(10,2) NOT NULL,
+  `quantidade` int(11) NOT NULL,
+  `subtotal` decimal(10,2) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
 -- --------------------------------------------------------
 
 --
@@ -82,6 +104,15 @@ ALTER TABLE `livros`
   ADD KEY `id_usuario` (`id_usuario`),
   ADD KEY `id_categoria` (`id_categoria`);
 
+ALTER TABLE `pedidos`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `idx_pedidos_usuario` (`id_usuario`);
+
+ALTER TABLE `itens_pedido`
+  ADD PRIMARY KEY (`id`),
+  ADD KEY `idx_itens_pedido` (`id_pedido`),
+  ADD KEY `idx_itens_livro` (`id_livro`);
+
 --
 -- Índices de tabela `usuarios`
 --
@@ -103,6 +134,12 @@ ALTER TABLE `categorias`
 ALTER TABLE `livros`
   MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
 
+ALTER TABLE `pedidos`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+
+ALTER TABLE `itens_pedido`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+
 --
 -- AUTO_INCREMENT de tabela `usuarios`
 --
@@ -119,6 +156,13 @@ ALTER TABLE `usuarios`
 ALTER TABLE `livros`
   ADD CONSTRAINT `fk_livros_usuario` FOREIGN KEY (`id_usuario`) REFERENCES `usuarios` (`id`),
   ADD CONSTRAINT `fk_livros_categoria` FOREIGN KEY (`id_categoria`) REFERENCES `categorias` (`id`);
+
+ALTER TABLE `pedidos`
+  ADD CONSTRAINT `fk_pedidos_usuario` FOREIGN KEY (`id_usuario`) REFERENCES `usuarios` (`id`);
+
+ALTER TABLE `itens_pedido`
+  ADD CONSTRAINT `fk_itens_pedido` FOREIGN KEY (`id_pedido`) REFERENCES `pedidos` (`id`) ON DELETE CASCADE,
+  ADD CONSTRAINT `fk_itens_livro` FOREIGN KEY (`id_livro`) REFERENCES `livros` (`id`) ON DELETE SET NULL;
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;

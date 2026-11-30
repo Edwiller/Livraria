@@ -13,7 +13,7 @@ class UsuarioDAO {
     }
 
     public function listar($conn) {
-        $sql = "SELECT id, nome, email, status FROM usuarios";
+        $sql = "SELECT id, nome, email, status FROM usuarios ORDER BY nome";
         $stmt = $conn->prepare($sql);
         $stmt->execute();
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
@@ -49,6 +49,27 @@ class UsuarioDAO {
         }
 
         return null;
+    }
+
+    public function buscarPorId($id, $conn) {
+        $sql = "SELECT id, nome, email, status FROM usuarios WHERE id = :id";
+        $stmt = $conn->prepare($sql);
+        $stmt->bindValue(':id', $id, PDO::PARAM_INT);
+        $stmt->execute();
+        $usuario = $stmt->fetch(PDO::FETCH_ASSOC);
+        return $usuario ?: null;
+    }
+
+    public function alterarStatus($id, $status, $conn) {
+        $sql = "UPDATE usuarios SET status = :status WHERE id = :id";
+        $stmt = $conn->prepare($sql);
+        $stmt->bindValue(':status', $status);
+        $stmt->bindValue(':id', $id, PDO::PARAM_INT);
+        $stmt->execute();
+
+        if ($stmt->rowCount() === 0 && !$this->buscarPorId($id, $conn)) {
+            throw new RuntimeException('Usuário não encontrado.');
+        }
     }
 
     public function buscarPorNome($nome, $conn) {
