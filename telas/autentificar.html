@@ -3,35 +3,102 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Entrar | Livraria Aurora</title>
+    <title>Acessar | Livraria Aurora</title>
     <link rel="stylesheet" href="../assets/styles.css">
 </head>
 <body>
     <main class="auth-layout">
         <section class="auth-intro">
             <a href="../index.html"><img src="../assets/logo-aurora.png" alt="Livraria Aurora"></a>
-            <p class="eyebrow">Bem-vindo de volta</p>
-            <h1>Continue sua jornada pela <span class="gradient-text">Aurora.</span></h1>
-            <p class="muted">Acesse sua conta para consultar o acervo e acompanhar os livros disponíveis.</p>
+            <p class="eyebrow">Histórias que iluminam</p>
+            <h1>Seu próximo capítulo começa na <span class="gradient-text">Aurora.</span></h1>
+            <p class="muted">Entre para continuar sua jornada ou crie uma conta para descobrir nosso acervo.</p>
+            <div class="auth-benefits">
+                <span>✦ Acervo organizado</span>
+                <span>✦ Acesso rápido e seguro</span>
+                <span>✦ Novas histórias sempre perto</span>
+            </div>
         </section>
 
-        <section class="card auth-card">
-            <p class="eyebrow">Acesso à conta</p>
-            <h2>Entrar</h2>
-            <p class="muted">Informe suas credenciais para continuar.</p>
-            <form action="../controladores/rota.php?acao=login" method="POST">
-                <div class="form-group">
-                    <label for="email">E-mail</label>
-                    <input type="email" id="email" name="email" placeholder="voce@exemplo.com" autocomplete="email" required>
-                </div>
-                <div class="form-group">
-                    <label for="senha">Senha</label>
-                    <input type="password" id="senha" name="senha" placeholder="Sua senha" autocomplete="current-password" required>
-                </div>
-                <button type="submit">Entrar na Livraria</button>
-            </form>
-            <p class="form-footer">Ainda não tem conta? <a href="salvarUsuario.html">Cadastre-se</a></p>
+        <section class="card auth-card auth-card-wide">
+            <div class="auth-tabs" role="tablist" aria-label="Escolha uma opção">
+                <button class="auth-tab is-active" type="button" role="tab" aria-selected="true" data-auth-tab="login">Entrar</button>
+                <button class="auth-tab" type="button" role="tab" aria-selected="false" data-auth-tab="cadastro">Criar conta</button>
+            </div>
+
+            <p id="auth-message" class="form-message" hidden></p>
+
+            <div class="auth-panel" data-auth-panel="login">
+                <p class="eyebrow">Bem-vindo de volta</p>
+                <h2>Acesse sua conta</h2>
+                <p class="muted">Use o e-mail e a senha cadastrados.</p>
+                <form action="../controladores/rota.php?acao=login" method="POST">
+                    <div class="form-group">
+                        <label for="login-email">E-mail</label>
+                        <input type="email" id="login-email" name="email" placeholder="voce@exemplo.com" autocomplete="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="login-senha">Senha</label>
+                        <input type="password" id="login-senha" name="senha" placeholder="Sua senha" autocomplete="current-password" required>
+                    </div>
+                    <button type="submit">Entrar na Livraria</button>
+                </form>
+            </div>
+
+            <div class="auth-panel" data-auth-panel="cadastro" hidden>
+                <p class="eyebrow">Faça parte da Aurora</p>
+                <h2>Crie sua conta</h2>
+                <p class="muted">Seus dados serão protegidos e a senha será armazenada com segurança.</p>
+                <form action="../controladores/rota.php?acao=salvarUsuario" method="POST">
+                    <div class="form-group">
+                        <label for="cadastro-nome">Nome completo</label>
+                        <input type="text" id="cadastro-nome" name="nome" placeholder="Como podemos chamar você?" minlength="2" maxlength="120" autocomplete="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="cadastro-email">E-mail</label>
+                        <input type="email" id="cadastro-email" name="email" placeholder="voce@exemplo.com" autocomplete="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="cadastro-senha">Senha</label>
+                        <input type="password" id="cadastro-senha" name="senha" placeholder="Mínimo de 6 caracteres" minlength="6" autocomplete="new-password" required>
+                    </div>
+                    <button type="submit">Criar minha conta</button>
+                </form>
+            </div>
         </section>
     </main>
+
+    <script>
+        const tabs = document.querySelectorAll('[data-auth-tab]');
+        const panels = document.querySelectorAll('[data-auth-panel]');
+        const message = document.getElementById('auth-message');
+
+        function activateAuth(target) {
+            tabs.forEach((tab) => {
+                const active = tab.dataset.authTab === target;
+                tab.classList.toggle('is-active', active);
+                tab.setAttribute('aria-selected', active ? 'true' : 'false');
+            });
+            panels.forEach((panel) => {
+                panel.hidden = panel.dataset.authPanel !== target;
+            });
+            history.replaceState(null, '', target === 'cadastro' ? '#cadastro' : location.pathname + location.search);
+        }
+
+        tabs.forEach((tab) => tab.addEventListener('click', () => activateAuth(tab.dataset.authTab)));
+
+        const params = new URLSearchParams(location.search);
+        if (location.hash === '#cadastro') activateAuth('cadastro');
+        if (params.get('erro') === 'login') {
+            message.textContent = 'E-mail ou senha inválidos. Verifique os dados e tente novamente.';
+            message.className = 'form-message is-error';
+            message.hidden = false;
+        }
+        if (params.get('cadastro') === 'sucesso') {
+            message.textContent = 'Conta criada com sucesso! Agora você já pode entrar.';
+            message.className = 'form-message is-success';
+            message.hidden = false;
+        }
+    </script>
 </body>
 </html>

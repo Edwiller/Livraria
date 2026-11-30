@@ -33,7 +33,7 @@ $valorAcervo = array_reduce($livros, function ($total, $livro) {
                 <span class="brand-copy"><strong>Livraria Aurora</strong><span>Painel do acervo</span></span>
             </a>
             <div class="header-actions">
-                <span class="user-pill">Perfil <?php echo $ehAdmin ? 'administrador' : 'leitor'; ?></span>
+                <span class="user-pill"><?php echo htmlspecialchars($_SESSION['nome_usuario'] ?? ($ehAdmin ? 'Administrador' : 'Leitor')); ?></span>
                 <a class="button button-secondary" href="../controladores/rota.php?acao=logout">Sair</a>
             </div>
         </div>

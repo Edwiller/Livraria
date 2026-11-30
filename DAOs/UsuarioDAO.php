@@ -3,8 +3,9 @@ require_once __DIR__ . '/../modelos/Usuario.php';
 
 class UsuarioDAO {
     public function salvar($usuario, $conn) {
-        $sql = "INSERT INTO usuarios (email, senha, status) VALUES (:email, :senha, :status)";
+        $sql = "INSERT INTO usuarios (nome, email, senha, status) VALUES (:nome, :email, :senha, :status)";
         $stmt = $conn->prepare($sql);
+        $stmt->bindValue(':nome', $usuario->getNome());
         $stmt->bindValue(':email', $usuario->getEmail());
         $stmt->bindValue(':senha', $usuario->getSenha());
         $stmt->bindValue(':status', $usuario->getStatus());
@@ -12,7 +13,7 @@ class UsuarioDAO {
     }
 
     public function listar($conn) {
-        $sql = "SELECT id, email, status FROM usuarios";
+        $sql = "SELECT id, nome, email, status FROM usuarios";
         $stmt = $conn->prepare($sql);
         $stmt->execute();
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
@@ -40,6 +41,7 @@ class UsuarioDAO {
         if ($dados) {
             $usuario = new Usuario();
             $usuario->setId($dados['id']);
+            $usuario->setNome($dados['nome']);
             $usuario->setEmail($dados['email']);
             $usuario->setSenha($dados['senha']);
             $usuario->setStatus($dados['status']);

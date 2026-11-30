@@ -381,6 +381,72 @@ textarea:focus {
     margin-top: 0.35rem;
 }
 
+.auth-card-wide {
+    min-height: 550px;
+}
+
+.auth-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.35rem;
+    margin-bottom: 2rem;
+    padding: 0.32rem;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: rgba(1, 11, 22, 0.45);
+}
+
+.auth-tab {
+    min-height: 40px;
+    color: var(--muted);
+    background: transparent;
+    box-shadow: none;
+}
+
+.auth-tab:hover {
+    color: var(--text);
+    background: rgba(255, 255, 255, 0.04);
+    box-shadow: none;
+    transform: none;
+}
+
+.auth-tab.is-active {
+    color: #03131b;
+    background: linear-gradient(120deg, var(--teal), var(--cyan));
+    box-shadow: 0 8px 22px rgba(57, 230, 197, 0.15);
+}
+
+.auth-panel[hidden] {
+    display: none;
+}
+
+.auth-benefits {
+    display: grid;
+    gap: 0.65rem;
+    margin-top: 1.8rem;
+    color: #bed0e2;
+    font-size: 0.9rem;
+}
+
+.form-message {
+    margin-bottom: 1.2rem;
+    padding: 0.75rem 0.9rem;
+    border-radius: var(--radius-sm);
+    font-size: 0.86rem;
+}
+
+.form-message.is-error {
+    color: #ffd7e1;
+    border: 1px solid rgba(255, 127, 159, 0.3);
+    background: rgba(255, 92, 132, 0.12);
+}
+
+.form-message.is-success {
+    color: #b8ffef;
+    border: 1px solid rgba(57, 230, 197, 0.3);
+    background: rgba(57, 230, 197, 0.1);
+}
+
 .form-footer {
     margin: 1.2rem 0 0;
     color: var(--muted);

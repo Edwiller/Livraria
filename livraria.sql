@@ -60,6 +60,7 @@ CREATE TABLE `livros` (
 
 CREATE TABLE `usuarios` (
   `id` int(11) NOT NULL,
+  `nome` varchar(120) NOT NULL,
   `email` varchar(255) NOT NULL,
   `senha` varchar(255) NOT NULL,
   `status` varchar(255) NOT NULL

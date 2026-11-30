@@ -1,0 +1,7 @@
+START TRANSACTION;
+
+ALTER TABLE usuarios ADD COLUMN nome VARCHAR(120) NULL AFTER id;
+UPDATE usuarios SET nome = CONCAT('Leitor ', id) WHERE nome IS NULL OR TRIM(nome) = '';
+ALTER TABLE usuarios MODIFY nome VARCHAR(120) NOT NULL;
+
+COMMIT;

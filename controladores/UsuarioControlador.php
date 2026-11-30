@@ -13,6 +13,7 @@ class UsuarioControlador {
 
     public function salvar() {
         $usuarioDTO = new UsuarioDTO();
+        $usuarioDTO->nome = $this->campoPost('nome');
         $usuarioDTO->email = $this->campoPost('email');
         $usuarioDTO->senha = $this->campoPost('senha');
         // O cadastro público nunca pode conceder privilégios administrativos.
@@ -21,7 +22,7 @@ class UsuarioControlador {
         $servico = new UsuarioServico();
         $servico->salvar($usuarioDTO);
 
-        header("Location: ../telas/autentificar.html");
+        header("Location: ../telas/autentificar.html?cadastro=sucesso");
         exit;
     }
 
@@ -33,12 +34,14 @@ class UsuarioControlador {
         $usuario = $servico->autenticar($email, $senha);
 
         if ($usuario) {
+            session_regenerate_id(true);
             $_SESSION['id_usuario'] = $usuario->getId();
+            $_SESSION['nome_usuario'] = $usuario->getNome();
             $_SESSION['status'] = $usuario->getStatus();
             header("Location: ../telas/home.php");
             exit;
         } else {
-            header("Location: ../telas/autentificar.html?erro=1");
+            header("Location: ../telas/autentificar.html?erro=login");
             exit;
         }
     }
