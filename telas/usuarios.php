@@ -1,5 +1,6 @@
 <?php
-session_start();
+require_once __DIR__ . '/../seguranca/Sessao.php';
+Sessao::protegerPagina();
 
 require_once __DIR__ . '/../servicos/UsuarioServico.php';
 
@@ -24,6 +25,7 @@ $idUsuarioLogado = (int) $_SESSION['id_usuario'];
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Usuários e cargos | Livraria Aurora</title>
     <link rel="stylesheet" href="../assets/styles.css">
+    <script type="module" src="../assets/js/sessao.js"></script>
 </head>
 <body class="app-page admin-view">
     <header class="app-header">

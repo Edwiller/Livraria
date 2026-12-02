@@ -1,12 +1,8 @@
 <?php
-session_start();
+require_once __DIR__ . '/../seguranca/Sessao.php';
+Sessao::protegerPagina();
 
 require_once __DIR__ . '/../servicos/PedidoServico.php';
-
-if (!isset($_SESSION['id_usuario'])) {
-    header('Location: autentificar.html');
-    exit;
-}
 
 $pedidos = (new PedidoServico())->listarDoUsuario((int) $_SESSION['id_usuario']);
 ?>
@@ -17,6 +13,7 @@ $pedidos = (new PedidoServico())->listarDoUsuario((int) $_SESSION['id_usuario'])
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Meus pedidos | Livraria Aurora</title>
     <link rel="stylesheet" href="../assets/styles.css">
+    <script type="module" src="../assets/js/sessao.js"></script>
 </head>
 <body class="app-page store-view">
     <header class="app-header">

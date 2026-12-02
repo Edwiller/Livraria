@@ -1,10 +1,15 @@
 <?php
+if (PHP_SAPI !== 'cli') {
+    http_response_code(404);
+    exit;
+}
+
 require_once __DIR__ . '/../conexao/Conexao.php';
 
 $conn = Conexao::criar();
 
 $email = 'adm@email.com';
-$nome = 'Administrador Aurora';
+$nome = 'Admin';
 $senha = '123456';
 $status = 'adm';
 
@@ -20,4 +25,4 @@ $stmt->bindValue(':senha', $senhaHash);
 $stmt->bindValue(':status', $status);
 $stmt->execute();
 
-echo "Usuário $email criado/atualizado com sucesso com a senha '$senha'!\n";
+echo "Administrador de teste preparado.\n";

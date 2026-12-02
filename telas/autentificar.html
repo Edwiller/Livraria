@@ -1,11 +1,14 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Acessar | Livraria Aurora</title>
     <link rel="stylesheet" href="../assets/styles.css">
+    <script type="module" src="../assets/js/autenticacao.js" defer></script>
 </head>
+
 <body>
     <main class="auth-layout">
         <section class="auth-intro">
@@ -22,8 +25,10 @@
 
         <section class="card auth-card auth-card-wide">
             <div class="auth-tabs" role="tablist" aria-label="Escolha uma opção">
-                <button class="auth-tab is-active" type="button" role="tab" aria-selected="true" data-auth-tab="login">Entrar</button>
-                <button class="auth-tab" type="button" role="tab" aria-selected="false" data-auth-tab="cadastro">Criar conta</button>
+                <button class="auth-tab is-active" type="button" role="tab" aria-selected="true"
+                    data-auth-tab="login">Entrar</button>
+                <button class="auth-tab" type="button" role="tab" aria-selected="false" data-auth-tab="cadastro">Criar
+                    conta</button>
             </div>
 
             <p id="auth-message" class="form-message" hidden></p>
@@ -35,11 +40,13 @@
                 <form action="../controladores/rota.php?acao=login" method="POST">
                     <div class="form-group">
                         <label for="login-nome">Nome</label>
-                        <input type="text" id="login-nome" name="nome" placeholder="Seu nome de acesso" autocomplete="username" required>
+                        <input type="text" id="login-nome" name="nome" placeholder="Seu nome de acesso"
+                            autocomplete="username" required>
                     </div>
                     <div class="form-group">
                         <label for="login-senha">Senha</label>
-                        <input type="password" id="login-senha" name="senha" placeholder="Sua senha" autocomplete="current-password" required>
+                        <input type="password" id="login-senha" name="senha" placeholder="Sua senha"
+                            autocomplete="current-password" required>
                     </div>
                     <button type="submit">Entrar na Livraria</button>
                 </form>
@@ -52,15 +59,18 @@
                 <form action="../controladores/rota.php?acao=salvarUsuario" method="POST">
                     <div class="form-group">
                         <label for="cadastro-nome">Nome de acesso</label>
-                        <input type="text" id="cadastro-nome" name="nome" placeholder="Escolha um nome único" minlength="2" maxlength="120" autocomplete="username" required>
+                        <input type="text" id="cadastro-nome" name="nome" placeholder="Escolha um nome único"
+                            minlength="2" maxlength="120" autocomplete="username" required>
                     </div>
                     <div class="form-group">
                         <label for="cadastro-email">E-mail</label>
-                        <input type="email" id="cadastro-email" name="email" placeholder="voce@exemplo.com" autocomplete="email" required>
+                        <input type="email" id="cadastro-email" name="email" placeholder="voce@exemplo.com"
+                            autocomplete="email" required>
                     </div>
                     <div class="form-group">
                         <label for="cadastro-senha">Senha</label>
-                        <input type="password" id="cadastro-senha" name="senha" placeholder="Mínimo de 6 caracteres" minlength="6" autocomplete="new-password" required>
+                        <input type="password" id="cadastro-senha" name="senha" placeholder="Mínimo de 6 caracteres"
+                            minlength="6" autocomplete="new-password" required>
                     </div>
                     <button type="submit">Criar minha conta</button>
                 </form>
@@ -68,43 +78,7 @@
         </section>
     </main>
 
-    <script>
-        const tabs = document.querySelectorAll('[data-auth-tab]');
-        const panels = document.querySelectorAll('[data-auth-panel]');
-        const message = document.getElementById('auth-message');
 
-        function activateAuth(target) {
-            tabs.forEach((tab) => {
-                const active = tab.dataset.authTab === target;
-                tab.classList.toggle('is-active', active);
-                tab.setAttribute('aria-selected', active ? 'true' : 'false');
-            });
-            panels.forEach((panel) => {
-                panel.hidden = panel.dataset.authPanel !== target;
-            });
-            history.replaceState(null, '', target === 'cadastro' ? '#cadastro' : location.pathname + location.search);
-        }
-
-        tabs.forEach((tab) => tab.addEventListener('click', () => activateAuth(tab.dataset.authTab)));
-
-        const params = new URLSearchParams(location.search);
-        if (location.hash === '#cadastro') activateAuth('cadastro');
-        if (params.get('erro') === 'login') {
-            message.textContent = 'Nome ou senha inválidos. Verifique os dados e tente novamente.';
-            message.className = 'form-message is-error';
-            message.hidden = false;
-        }
-        if (params.get('cadastro') === 'sucesso') {
-            message.textContent = 'Conta criada com sucesso! Agora você já pode entrar.';
-            message.className = 'form-message is-success';
-            message.hidden = false;
-        }
-        if (params.get('erro') === 'cadastro') {
-            activateAuth('cadastro');
-            message.textContent = 'Não foi possível criar a conta. O nome ou e-mail pode já estar em uso.';
-            message.className = 'form-message is-error';
-            message.hidden = false;
-        }
-    </script>
 </body>
+
 </html>

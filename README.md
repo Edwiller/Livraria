@@ -16,11 +16,15 @@ O ambiente disponibiliza:
 - Adminer: `http://localhost:8080`;
 - MariaDB disponível internamente para a aplicação e o Adminer.
 
-O banco é criado e recebe a estrutura de `livraria.sql` automaticamente na primeira inicialização. Para criar o administrador usado nos testes:
+O banco é criado e recebe a estrutura de `livraria.sql` automaticamente na primeira inicialização. Quando a aplicação e o Firefox estiverem prontos, o serviço `testes` prepara os usuários locais `Admin` e `Leitor Aurora` (senha `123456`), executa os testes de JWT e de interface e grava a saída de cada etapa em `testes/resultados/`. Cada execução bem-sucedida do teste de cadastro acrescenta um livro de teste ao catálogo. Os logs são substituídos na próxima execução. As portas da aplicação e do Adminer ficam disponíveis na máquina local.
+
+Para acompanhar a execução:
 
 ```bash
-docker compose exec app php testes/criarAdmin.php
+docker compose logs -f testes
 ```
+
+O serviço `testes` termina com código zero quando todas as etapas passam. Confira o resultado com `docker compose ps -a testes`.
 
 Para acompanhar os registros dos serviços:
 
@@ -42,6 +46,20 @@ docker compose up -d --build
 ```
 
 No Adminer, use servidor `db`, usuário `livraria`, senha `livraria` e banco `livraria`.
+
+## Frontend e autenticação
+
+Edite os módulos em `frontend/ts/`. Para recompilar, execute na raiz:
+
+```bash
+npx --yes --package=typescript@6.0.3 tsc -p tsconfig.json
+```
+
+Os módulos compilados em `assets/js/` acompanham o projeto. O Docker e a instalação manual servem esses arquivos diretamente.
+
+No login, o PHP cria um JWT HS256 com validade de 300 segundos, assinado com uma chave aleatória exclusiva daquela sessão. O navegador envia o JWT e o identificador da sessão em cookies HttpOnly. Cada acesso protegido valida a assinatura, o usuário e a expiração antes de executar a operação.
+
+Navegar em páginas protegidas, usar o teclado, clicar, editar campos ou usar a roda do mouse renova o prazo. A consulta de estado feita por `sessao.ts` apenas verifica a validade compartilhada pelas abas. Ao voltar a uma aba, a tela consulta o servidor novamente. O logout destrói a sessão e sua chave.
 
 ## Estrutura
 
@@ -85,11 +103,11 @@ O cadastro público sempre cria usuários comuns. Para criar a conta administrat
 php testes/criarAdmin.php
 ```
 
-Credenciais: `Administrador Aurora` / `123456`.
+Credenciais: `Admin` / `123456`.
 
 ## Testes de interface
 
-Os testes em `testes/` usam Selenium Server, Firefox e `php-webdriver`. Por padrão, eles acessam `http://localhost:8000`. A variável `APP_URL` permite utilizar outro endereço.
+Os testes em `testes/` usam Selenium Server, Firefox e `php-webdriver`. Por padrão, eles acessam `http://localhost:8000`. As variáveis `APP_URL` e `SELENIUM_URL` configuram os endereços da aplicação e do Selenium.
 
 ## Segurança aplicada
 

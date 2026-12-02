@@ -1,5 +1,6 @@
 <?php
-session_start();
+require_once __DIR__ . '/../seguranca/Sessao.php';
+Sessao::protegerPagina();
 require_once __DIR__ . '/../servicos/CategoriaServico.php';
 
 $status = $_SESSION['status'] ?? '';
@@ -17,6 +18,7 @@ $categorias = (new CategoriaServico())->listar();
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Novo livro | Livraria Aurora</title>
     <link rel="stylesheet" href="../assets/styles.css">
+    <script type="module" src="../assets/js/sessao.js"></script>
 </head>
 <body>
     <main class="form-page">

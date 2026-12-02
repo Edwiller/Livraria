@@ -1,0 +1,13 @@
+{
+  "compilerOptions": {
+    "target": "ES2020",
+    "module": "ES2020",
+    "lib": ["ES2020", "DOM", "DOM.Iterable"],
+    "moduleDetection": "force",
+    "strict": true,
+    "noEmitOnError": true,
+    "rootDir": "frontend/ts",
+    "outDir": "assets/js"
+  },
+  "include": ["frontend/ts/**/*.ts"]
+}

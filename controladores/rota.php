@@ -1,5 +1,6 @@
 <?php
-session_start();
+require_once __DIR__ . '/../seguranca/Sessao.php';
+Sessao::abrir();
 
 require_once __DIR__ . '/livroControlador.php';
 require_once __DIR__ . '/UsuarioControlador.php';
@@ -11,6 +12,26 @@ try {
     $acao = $_GET['acao'] ?? '';
     if (!is_string($acao)) {
         throw new InvalidArgumentException("Parâmetro 'acao' inválido.");
+    }
+
+    if (in_array($acao, ['sessao', 'atividade'], true)) {
+        $expira = Sessao::exigir(true);
+        if ($acao === 'atividade') {
+            if ($_SERVER['REQUEST_METHOD'] !== 'POST' || ($_SERVER['HTTP_X_AURORA_SESSAO'] ?? '') !== '1') {
+                http_response_code(403);
+                exit;
+            }
+            $expira = Sessao::renovar();
+        }
+        header('Cache-Control: no-store');
+        header('Content-Type: application/json');
+        echo json_encode(['segundosRestantes' => max(0, $expira - time())]);
+        exit;
+    }
+
+    if (!in_array($acao, ['', 'login', 'salvarUsuario', 'logout'], true)) {
+        Sessao::exigir();
+        Sessao::renovar();
     }
 
     switch ($acao) {
@@ -72,7 +93,7 @@ try {
             break;
 
         case 'logout':
-            session_destroy();
+            Sessao::encerrar();
             header("Location: ../telas/autentificar.html");
             break;
 

@@ -44,10 +44,10 @@ class UsuarioControlador {
         $usuario = $servico->autenticar($nome, $senha);
 
         if ($usuario) {
-            session_regenerate_id(true);
             $_SESSION['id_usuario'] = $usuario->getId();
             $_SESSION['nome_usuario'] = $usuario->getNome();
             $_SESSION['status'] = $usuario->getStatus();
+            Sessao::iniciar();
             header("Location: ../telas/home.php");
             exit;
         } else {

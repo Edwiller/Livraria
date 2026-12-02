@@ -1,5 +1,6 @@
 <?php
-session_start();
+require_once __DIR__ . '/../seguranca/Sessao.php';
+Sessao::protegerPagina();
 require_once __DIR__ . '/../servicos/CategoriaServico.php';
 
 $status = $_SESSION['status'] ?? '';
@@ -22,6 +23,8 @@ if (isset($_GET['editar']) && is_string($_GET['editar']) && ctype_digit($_GET['e
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Categorias | Livraria Aurora</title>
     <link rel="stylesheet" href="../assets/styles.css">
+    <script type="module" src="../assets/js/sessao.js"></script>
+    <script type="module" src="../assets/js/confirmacao.js"></script>
 </head>
 <body class="app-page">
     <header class="app-header">
@@ -84,7 +87,7 @@ if (isset($_GET['editar']) && is_string($_GET['editar']) && ctype_digit($_GET['e
                                             <a href="categorias.php?editar=<?php echo (int) $categoria['id']; ?>">Editar</a>
                                             <form action="../controladores/rota.php?acao=excluirCategoria" method="POST">
                                                 <input type="hidden" name="id" value="<?php echo (int) $categoria['id']; ?>">
-                                                <button class="button-danger" type="submit" onclick="return confirm('Excluir esta categoria?')">Excluir</button>
+                                                <button class="button-danger" type="submit" data-confirmar="Excluir esta categoria?">Excluir</button>
                                             </form>
                                         </div>
                                     </td>

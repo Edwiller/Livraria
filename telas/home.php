@@ -1,12 +1,8 @@
 <?php
-session_start();
+require_once __DIR__ . '/../seguranca/Sessao.php';
+Sessao::protegerPagina();
 
 require_once __DIR__ . '/../controladores/livroControlador.php';
-
-if (!isset($_SESSION['id_usuario'])) {
-    header('Location: autentificar.html');
-    exit;
-}
 
 $statusUsuario = $_SESSION['status'] ?? 'comum';
 $ehAdmin = strcasecmp($statusUsuario, 'adm') === 0 || strcasecmp($statusUsuario, 'admin') === 0;
@@ -56,6 +52,8 @@ function iniciaisLivro(string $titulo): string
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?php echo $ehAdmin ? 'Acervo' : 'Descobrir livros'; ?> | Livraria Aurora</title>
     <link rel="stylesheet" href="../assets/styles.css">
+    <script type="module" src="../assets/js/sessao.js"></script>
+    <script type="module" src="../assets/js/confirmacao.js"></script>
 </head>
 <body class="app-page <?php echo $ehAdmin ? 'admin-view' : 'store-view'; ?>">
     <header class="app-header">
@@ -130,7 +128,7 @@ function iniciaisLivro(string $titulo): string
                                         <a href="editarLivro.php?id=<?php echo (int) $livro['id']; ?>">Editar</a>
                                         <form action="../controladores/rota.php?acao=excluirLivro" method="POST">
                                             <input type="hidden" name="id" value="<?php echo (int) $livro['id']; ?>">
-                                            <button class="button-danger" type="submit" onclick="return confirm('Excluir este livro?')">Excluir</button>
+                                            <button class="button-danger" type="submit" data-confirmar="Excluir este livro?">Excluir</button>
                                         </form>
                                     </div></td>
                                 </tr>
@@ -270,40 +268,7 @@ function iniciaisLivro(string $titulo): string
             </div>
         </main>
 
-        <script>
-            const search = document.getElementById('book-search');
-            const cards = [...document.querySelectorAll('.book-card')];
-            const chips = [...document.querySelectorAll('.filter-chip')];
-            const resultCount = document.getElementById('result-count');
-            const emptyFilter = document.getElementById('empty-filter');
-            let activeCategory = 'todos';
-
-            function normalize(value) {
-                return value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
-            }
-
-            function filterBooks() {
-                const term = normalize(search.value.trim());
-                let visible = 0;
-                cards.forEach((card) => {
-                    const matchesText = normalize(card.dataset.title).includes(term);
-                    const matchesCategory = activeCategory === 'todos' || normalize(card.dataset.category) === normalize(activeCategory);
-                    const show = matchesText && matchesCategory;
-                    card.hidden = !show;
-                    if (show) visible += 1;
-                });
-                resultCount.textContent = `${visible} ${visible === 1 ? 'livro' : 'livros'}`;
-                emptyFilter.hidden = visible !== 0;
-            }
-
-            search.addEventListener('input', filterBooks);
-            chips.forEach((chip) => chip.addEventListener('click', () => {
-                chips.forEach((item) => item.classList.remove('is-active'));
-                chip.classList.add('is-active');
-                activeCategory = chip.dataset.category;
-                filterBooks();
-            }));
-        </script>
+        <script type="module" src="../assets/js/catalogo.js"></script>
     <?php endif; ?>
 </body>
 </html>

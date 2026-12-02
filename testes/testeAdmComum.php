@@ -1,17 +1,18 @@
 <?php
+if (PHP_SAPI !== 'cli') {
+    http_response_code(404);
+    exit;
+}
+
 require_once __DIR__ . '/../vendor/autoload.php';
 
 use Facebook\WebDriver\Remote\RemoteWebDriver;
 use Facebook\WebDriver\Remote\DesiredCapabilities;
 use Facebook\WebDriver\WebDriverBy;
 
-$serverUrl = 'http://localhost:4444';
+$serverUrl = getenv('SELENIUM_URL') ?: 'http://localhost:4444';
 $appUrl = rtrim(getenv('APP_URL') ?: 'http://localhost:8000', '/');
-$caminhoFirefox = 'C:\\Program Files\\Mozilla Firefox\\firefox.exe';
-
 $capabilities = DesiredCapabilities::firefox();
-$capabilities->setCapability('moz:firefoxOptions', ['binary' => $caminhoFirefox]);
-
 $driver = RemoteWebDriver::create($serverUrl, $capabilities);
 
 try {
@@ -33,13 +34,9 @@ try {
     if ($bloqueouEdicao && $bloqueouExclusao) {
         echo "\n[SUCESSO] Segurança confirmada: Usuário comum foi bloqueado na edição e na exclusão!\n";
     } else {
-        echo "\n[FALHA] Falha na restrição de segurança:\n";
-        echo " - Bloqueou tela de edição? " . ($bloqueouEdicao ? 'Sim' : 'Não') . "\n";
-        echo " - Bloqueou rota de exclusão? " . ($bloqueouExclusao ? 'Sim' : 'Não') . "\n";
+        throw new RuntimeException('Falha nas restrições do leitor. Edição: ' . $urlEdicao . ', exclusão bloqueada: ' . (int) $bloqueouExclusao);
     }
 
-} catch (Exception $e) {
-    echo "\n[ERRO]: " . $e->getMessage() . "\n";
 } finally {
     $driver->quit();
 }

@@ -1,11 +1,12 @@
 services:
   app:
+    image: livraria-aurora-app:local
     build:
       context: .
       dockerfile: Dockerfile
     ports:
-      - "8000:8000"
-    environment:
+      - "127.0.0.1:8000:8000"
+    environment: &banco_app
       DB_HOST: db
       DB_NAME: livraria
       DB_USER: livraria
@@ -16,7 +17,40 @@ services:
     depends_on:
       db:
         condition: service_healthy
+    healthcheck:
+      test: ["CMD", "php", "-r", "exit(@file_get_contents('http://localhost:8000/telas/autentificar.html') === false ? 1 : 0);"]
+      interval: 3s
+      timeout: 5s
+      retries: 20
     restart: unless-stopped
+
+  firefox:
+    image: selenium/standalone-firefox:4.29.0
+    shm_size: 2gb
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - curl -fsS http://localhost:4444/status | grep -Eq '"ready"[[:space:]]*:[[:space:]]*true'
+      interval: 3s
+      timeout: 5s
+      retries: 40
+
+  testes:
+    image: livraria-aurora-app:local
+    pull_policy: never
+    environment:
+      <<: *banco_app
+      APP_URL: http://app:8000
+      SELENIUM_URL: http://firefox:4444
+    volumes:
+      - .:/app
+      - vendor_data:/app/vendor
+    depends_on:
+      app:
+        condition: service_healthy
+      firefox:
+        condition: service_healthy
+    command: ["php", "/app/testes/executar.php"]
 
   db:
     image: mariadb:11.4
@@ -39,7 +73,7 @@ services:
   adminer:
     image: adminer:5
     ports:
-      - "8080:8080"
+      - "127.0.0.1:8080:8080"
     environment:
       ADMINER_DEFAULT_SERVER: db
     depends_on:
